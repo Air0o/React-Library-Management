@@ -1,0 +1,15 @@
+services:
+  web:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+  server:
+    build: ./backend
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./backend:/server
+      - /server/py_modules
