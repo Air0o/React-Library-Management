@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 
 app = FastAPI()
 
@@ -11,13 +12,20 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+class Book(BaseModel):
+    id: str
+    title: str
+
+books = {}
+
 @app.get("/api/books/{bookId}")
 def getBook(bookId):
-    return f"get {bookId}"
+    return books[bookId] if bookId in books.keys() else "Book not found!"
 
 @app.post("/api/books")
-def addBook():
-    return "post"
+def addBook(book: Book):
+    books[book.id] = book
+    return f"book added: {book}"
 
 @app.delete("/api/books/{bookId}")
 def removeBook(bookId):
