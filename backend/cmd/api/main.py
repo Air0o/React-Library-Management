@@ -11,11 +11,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.get("/")
-def root():
-    return "Root"
+@app.get("/api/books/{bookId}")
+def getBook(bookId):
+    return f"get {bookId}"
 
+@app.post("/api/books")
+def addBook():
+    return "post"
 
-@app.get("/hello")
-def hello():
-    return "Hi"
+@app.delete("/api/books/{bookId}")
+def removeBook(bookId):
+    return f"delete {bookId}"
