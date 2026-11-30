@@ -34,3 +34,6 @@ def removeBook(isbn: str) -> Book:
         return None
     
     return books.pop(isbn)
+
+def getLibrary() -> list:
+    return books

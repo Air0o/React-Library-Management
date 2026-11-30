@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from library_api.models.book import Book
-from library_api.services.libraryService import addBook, getBook, updateBook, removeBook
+from library_api.services.libraryService import addBook, getBook, updateBook, removeBook, getLibrary
 
 app = FastAPI()
 
@@ -46,3 +46,7 @@ def DELETE_Book(bookId, response: Response):
     if book is None:
         response.status_code = status.HTTP_400_BAD_REQUEST
     return book
+
+@app.get("/api/books", status_code=status.HTTP_200_OK)
+def GET_Library():
+    return getLibrary

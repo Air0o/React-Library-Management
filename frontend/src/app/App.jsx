@@ -21,7 +21,7 @@ export default function App() {
           // Keep non-JSON responses as text.
         }
       }
-
+      
       if (
         response.ok &&
         body &&
