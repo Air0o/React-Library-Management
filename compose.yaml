@@ -10,7 +10,6 @@ services:
     build: ./backend
     ports:
       - "8090:8090"
-    command: ["python", "-m", "uvicorn", "main:app", "--app-dir", "/server/cmd/api", "--host", "0.0.0.0", "--port", "8090", "--reload"]
     volumes:
       - ./backend:/server
       - /server/py_modules

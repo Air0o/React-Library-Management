@@ -1,68 +1,86 @@
 import { useState } from 'react'
+import BookForm from '../components/BookForm'
+import BookCard from '../components/BookCard'
 import './App.css'
 
+
 export default function App() {
-  const [response, setResponse] = useState("")
-  const [book, setBook] = useState({ id: "", title: "" })
+  const [response, setResponse] = useState({ status: "", statusText: "", body: {}})
+  const [book, setBook] = useState({ isbn: "", title: "", author: "", publish_year: "" })
 
   const request = async (url, options) => {
     try {
       const response = await fetch(url, options)
-      setResponse(await response.text())
+      const responseText = await response.text()
+      let body = responseText
+
+      if (responseText) {
+        try {
+          body = JSON.parse(responseText)
+        } catch {
+          // Keep non-JSON responses as text.
+        }
+      }
+
+      if (
+        response.ok &&
+        body &&
+        typeof body === "object" &&
+        !Array.isArray(body) &&
+        ["isbn", "title", "author", "publish_year"].every((field) => field in body)
+      ) {
+        setBook({
+          isbn: String(body.isbn),
+          title: String(body.title),
+          author: String(body.author),
+          publish_year: String(body.publish_year)
+        })
+      }
+
+      setResponse({
+        status: response.status,
+        statusText: response.statusText,
+        body: body
+      })
     } catch (error) {
-      setResponse(`Request failed: ${error instanceof Error ? error.message : String(error)}`)
+      setResponse({
+        status: "",
+        statusText: "Request failed",
+        body: error instanceof Error ? error.message : String(error)
+      })
     }
   }
 
-  const get = () => request(`http://localhost:8090/api/books/${book.id}`)
+  const get = () => request(`http://localhost:8090/api/books/${book.isbn}`)
   const post = () => request("http://localhost:8090/api/books",
     {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify(
-        book
-      )
-    }
-  )
-  const del = () => request(`http://localhost:8090/api/books/${book.id}`, { method: "DELETE" })
+      body: JSON.stringify({
+        ...book,
+        publish_year: Number(book.publish_year)
+      })
+    })
+  
+  const del = () => request(`http://localhost:8090/api/books/${book.isbn}`, { method: "DELETE" })
 
   const updateBook = (event) => {
     const { name, value } = event.target
     setBook((currentBook) => ({ ...currentBook, [name]: value }))
   }
 
-  const submitBook = (event) => {
-    event.preventEvent
-    post()
-  }
-
   return (
     <div>
       <p>Tests:</p>
-      <form onSubmit={submitBook}>
-        <label htmlFor="book-id">ID</label>
-        <input
-          id="book-id"
-          name="id"
-          value={book.id}
-          onChange={updateBook}
-          required
-        />
-        <label htmlFor="book-title">Title</label>
-        <input
-          id="book-title"
-          name="title"
-          value={book.title}
-          onChange={updateBook}
-          required
-        />
-        <button type="submit">POST</button>
-      </form>
+      <BookForm book={book} updateBook={updateBook} />
       <button type="button" onClick={get}>GET</button>
+      <button type="button" onClick={post}>POST</button>
       <button type="button" onClick={del}>DELETE</button>
-      <p>Response: {response}</p>
+
+      <p>Code: {response.status} {response.statusText}</p>
+      {JSON.stringify(response.body)}
     </div>
-  )
+  );
 }

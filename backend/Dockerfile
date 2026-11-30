@@ -16,4 +16,4 @@ COPY . .
 EXPOSE 8090
 
 # Listen on all container interfaces so Docker can forward the port.
-CMD ["python", "-m", "uvicorn", "main:app", "--app-dir", "/server/cmd/api", "--host", "0.0.0.0", "--port", "8090"]
+CMD ["python", "-m", "uvicorn", "library_api.main:app", "--host", "0.0.0.0", "--port", "8090", "--reload"]
