@@ -63,7 +63,17 @@ export default function App() {
         publish_year: Number(book.publish_year)
       })
     })
-  
+    const put = () => request("http://localhost:8090/api/books",
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        ...book,
+        publish_year: Number(book.publish_year)
+      })
+    })
   const del = () => request(`http://localhost:8090/api/books/${book.isbn}`, { method: "DELETE" })
 
   const updateBook = (event) => {
@@ -77,6 +87,7 @@ export default function App() {
       <BookForm book={book} updateBook={updateBook} />
       <button type="button" onClick={get}>GET</button>
       <button type="button" onClick={post}>POST</button>
+      <button type="button" onClick={put}>PUT</button>
       <button type="button" onClick={del}>DELETE</button>
 
       <p>Code: {response.status} {response.statusText}</p>

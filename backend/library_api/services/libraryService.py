@@ -4,7 +4,7 @@ books = {}
 
 def addBook(book: Book) -> Book:
     if book is None or \
-        book in books.values():
+        book.isbn in books.keys():
         return None
     
     books[book.isbn] = book
@@ -21,7 +21,7 @@ def getBook(isbn: str) -> Book:
 
 def updateBook(book: Book) -> Book:
     if book is None or \
-        book not in books.values():
+        book.isbn not in books.keys():
         return None
     
     books[book.isbn] = book

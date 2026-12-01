@@ -18,7 +18,7 @@ def GET_Book(isbn, response: Response):
     book = getBook(isbn)
     
     if book is None:
-        response.status_code = status.HTTP_400_BAD_REQUEST
+        response.status_code = status.HTTP_404_NOT_FOUND
         
     return book
 
