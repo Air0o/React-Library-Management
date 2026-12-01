@@ -2,11 +2,14 @@ import { useState } from 'react'
 import BookForm from '../components/BookForm'
 import BookCard from '../components/BookCard'
 import './App.css'
+import BookArray from '../components/BookArray'
 
 
 export default function App() {
   const [response, setResponse] = useState({ status: "", statusText: "", body: {}})
   const [book, setBook] = useState({ isbn: "", title: "", author: "", publish_year: "" })
+  const [library, setLibrary] = useState([])
+
 
   const request = async (url, options) => {
     try {
@@ -81,6 +84,23 @@ export default function App() {
     setBook((currentBook) => ({ ...currentBook, [name]: value }))
   }
 
+  const getLibrary = async () => {
+      const response = await fetch("http://localhost:8090/api/books")
+      const responseText = await response.text()
+      let body = responseText
+
+      if (responseText) {
+        try {
+          body = JSON.parse(responseText)
+        } catch {
+        }
+      }
+
+      if(response.ok && Array.isArray(body)){
+        setLibrary(body)
+      }
+  }
+
   return (
     <div>
       <p>Tests:</p>
@@ -92,6 +112,13 @@ export default function App() {
 
       <p>Code: {response.status} {response.statusText}</p>
       {JSON.stringify(response.body)}
+      <br/>
+
+      <button type="button" onClick={getLibrary}>Show library</button>
+
+      {
+        library.length == 0 ? "" : <BookArray books={library}/>
+      }
     </div>
   );
 }

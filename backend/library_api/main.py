@@ -49,4 +49,4 @@ def DELETE_Book(bookId, response: Response):
 
 @app.get("/api/books", status_code=status.HTTP_200_OK)
 def GET_Library():
-    return getLibrary
+    return getLibrary()
