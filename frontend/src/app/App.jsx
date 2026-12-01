@@ -3,12 +3,15 @@ import BookForm from '../components/BookForm'
 import BookCard from '../components/BookCard'
 import './App.css'
 import BookArray from '../components/BookArray'
+import AddBookMenu from '../components/AddBookMenu'
+import LibraryMenu from '../components/LibraryMenu'
 
 
 export default function App() {
-  const [response, setResponse] = useState({ status: "", statusText: "", body: {}})
+  const [response, setResponse] = useState({ status: "", statusText: "", body: {} })
   const [book, setBook] = useState({ isbn: "", title: "", author: "", publish_year: "" })
   const [library, setLibrary] = useState([])
+  const [libraryRefreshKey, setLibraryRefreshKey] = useState(0)
 
 
   const request = async (url, options) => {
@@ -24,7 +27,7 @@ export default function App() {
           // Keep non-JSON responses as text.
         }
       }
-      
+
       if (
         response.ok &&
         body &&
@@ -55,18 +58,7 @@ export default function App() {
   }
 
   const get = () => request(`http://localhost:8090/api/books/${book.isbn}`)
-  const post = () => request("http://localhost:8090/api/books",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        ...book,
-        publish_year: Number(book.publish_year)
-      })
-    })
-    const put = () => request("http://localhost:8090/api/books",
+  const put = () => request("http://localhost:8090/api/books",
     {
       method: "PUT",
       headers: {
@@ -84,41 +76,19 @@ export default function App() {
     setBook((currentBook) => ({ ...currentBook, [name]: value }))
   }
 
-  const getLibrary = async () => {
-      const response = await fetch("http://localhost:8090/api/books")
-      const responseText = await response.text()
-      let body = responseText
-
-      if (responseText) {
-        try {
-          body = JSON.parse(responseText)
-        } catch {
-        }
-      }
-
-      if(response.ok && Array.isArray(body)){
-        setLibrary(body)
-      }
-  }
 
   return (
     <div>
-      <p>Tests:</p>
-      <BookForm book={book} updateBook={updateBook} />
-      <button type="button" onClick={get}>GET</button>
-      <button type="button" onClick={post}>POST</button>
-      <button type="button" onClick={put}>PUT</button>
-      <button type="button" onClick={del}>DELETE</button>
+      <h2>Library Management</h2>
 
-      <p>Code: {response.status} {response.statusText}</p>
-      {JSON.stringify(response.body)}
-      <br/>
+      <AddBookMenu
+        book={book}
+        updateBook={updateBook}
+        onBookAdded={() => setLibraryRefreshKey((key) => key + 1)}
+      />
+      <LibraryMenu refreshKey={libraryRefreshKey} />
 
-      <button type="button" onClick={getLibrary}>Show library</button>
 
-      {
-        library.length == 0 ? "" : <BookArray books={library}/>
-      }
     </div>
   );
 }
