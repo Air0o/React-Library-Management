@@ -30,9 +30,16 @@ export default function LibraryMenu({ refreshKey, setRefreshKey}) {
 
     return (
         <section className="book-library" aria-labelledby="book-library-title">
-            <h3 className="book-library__title" id="book-library-title">Library</h3>
-            {error && <p role="alert">{error}</p>}
-            <BookArray books={books} onBookModified={() => setRefreshKey(refreshKey+1)} />
+            <div className="book-library__heading">
+                <h2 className="book-library__title" id="book-library-title">Books</h2>
+                <span className="book-library__count" aria-label={`${books.length} books`}>{books.length}</span>
+            </div>
+            {error && <p className="library-error" role="alert">{error}</p>}
+            {!error && books.length === 0 ? (
+                <p className="library-empty">No books added yet.</p>
+            ) : (
+                <BookArray books={books} onBookModified={() => setRefreshKey(refreshKey + 1)} />
+            )}
         </section>
     )
 }

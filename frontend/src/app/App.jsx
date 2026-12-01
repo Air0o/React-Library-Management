@@ -1,11 +1,7 @@
 import { useState } from 'react'
-import BookForm from '../components/BookForm'
-import BookCard from '../components/BookCard'
 import './App.css'
-import BookArray from '../components/BookArray'
 import AddBookMenu from '../components/AddBookMenu'
 import LibraryMenu from '../components/LibraryMenu'
-
 
 export default function App() {
   const [book, setBook] = useState({ isbn: "", title: "", author: "", publish_year: "" })
@@ -16,22 +12,22 @@ export default function App() {
     setBook((currentBook) => ({ ...currentBook, [name]: value }))
   }
 
-
   return (
-    <div>
-      <h2>Library Management</h2>
-
-      <AddBookMenu
-        book={book}
-        updateBook={updateBook}
-        onBookAdded={() => setLibraryRefreshKey((key) => key + 1)}
-      />
-      <LibraryMenu 
-        refreshKey={libraryRefreshKey} 
-        setRefreshKey={setLibraryRefreshKey}
-      />
-
-
+    <div className="app-shell">
+      <header className="app-header">
+        <h1 className="app-title">Library Management</h1>
+        <AddBookMenu
+          book={book}
+          updateBook={updateBook}
+          onBookAdded={() => setLibraryRefreshKey((key) => key + 1)}
+        />
+      </header>
+      <main className="app-main">
+        <LibraryMenu
+          refreshKey={libraryRefreshKey}
+          setRefreshKey={setLibraryRefreshKey}
+        />
+      </main>
     </div>
   );
 }

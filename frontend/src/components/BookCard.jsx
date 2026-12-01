@@ -22,8 +22,8 @@ function BookDisplay({ book, onEdit, onRemove, removing }) {
                 </div>
             </dl>
             <div className="book-card__actions">
-                <button type="button" onClick={onEdit}>Edit</button>
-                <button type="button" onClick={onRemove}>
+                <button className="button button--secondary" type="button" onClick={onEdit}>Edit details</button>
+                <button className="button button--danger" type="button" onClick={onRemove}>
                     {removing ? "Removing..." : "Remove"}
                 </button>
             </div>
@@ -66,14 +66,14 @@ function BookEditForm({ book, onSubmit, onCancel, onChange, error, saving, remov
                     required
                 />
                 <div className="book-card__actions">
-                    <button type="submit" disabled={saving}>
+                    <button className="button button--primary" type="submit" disabled={saving}>
                         {saving ? "Saving..." : "Save"}
                     </button>
-                    <button type="button" onClick={onCancel} disabled={saving}>
+                    <button className="button button--secondary" type="button" onClick={onCancel} disabled={saving}>
                         Cancel
                     </button>
                 </div>
-                {error && <p role="alert">{error}</p>}
+                {error && <p className="form-error" role="alert">{error}</p>}
             </form>
         </>
     )

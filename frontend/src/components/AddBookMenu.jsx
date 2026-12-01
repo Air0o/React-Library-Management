@@ -31,14 +31,18 @@ export default function AddBookMenu({ book, updateBook, onBookAdded }) {
 
 
     return (
-        <div>
+        <div className="add-book">
             {
                 addingBook ? (<>
-                    <BookForm book={book} updateBook={updateBook} />
-                    <button onClick={post}>Submit</button>
-                    <button onClick={() => setAddingBook(false)}>Cancel</button>
-                    {error && <p role="alert">{error}</p>}
-                </>) : <button onClick={() => setAddingBook(true)}>ADD BOOK</button>
+                    <div className="add-book__panel">
+                        <BookForm book={book} updateBook={updateBook} />
+                        <div className="add-book__actions">
+                            <button className="button button--primary" onClick={post}>Add to shelf</button>
+                            <button className="button button--secondary" onClick={() => setAddingBook(false)}>Cancel</button>
+                        </div>
+                        {error && <p className="form-error" role="alert">{error}</p>}
+                    </div>
+                </>) : <button className="add-book__trigger" onClick={() => setAddingBook(true)}>Add a book</button>
             }
         </div>
     );
