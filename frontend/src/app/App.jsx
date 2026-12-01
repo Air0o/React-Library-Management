@@ -26,7 +26,10 @@ export default function App() {
         updateBook={updateBook}
         onBookAdded={() => setLibraryRefreshKey((key) => key + 1)}
       />
-      <LibraryMenu refreshKey={libraryRefreshKey} />
+      <LibraryMenu 
+        refreshKey={libraryRefreshKey} 
+        setRefreshKey={setLibraryRefreshKey}
+      />
 
 
     </div>

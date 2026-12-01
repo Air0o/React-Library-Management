@@ -276,6 +276,35 @@
   border-top: 1px solid var(--border);
 }
 
+.book-card__form {
+  display: grid;
+  gap: 8px;
+}
+
+.book-card__form label {
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.book-card__form input {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-h);
+  background: var(--bg);
+  font: inherit;
+}
+
+.book-card__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .book-card {
     transition: none;

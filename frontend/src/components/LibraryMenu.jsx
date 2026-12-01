@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import BookArray from './BookArray'
 
-export default function LibraryMenu({ refreshKey }) {
+export default function LibraryMenu({ refreshKey, setRefreshKey}) {
     const [books, setBooks] = useState([])
     const [error, setError] = useState("")
 
@@ -32,7 +32,7 @@ export default function LibraryMenu({ refreshKey }) {
         <section className="book-library" aria-labelledby="book-library-title">
             <h3 className="book-library__title" id="book-library-title">Library</h3>
             {error && <p role="alert">{error}</p>}
-            <BookArray books={books}/>
+            <BookArray books={books} onBookModified={() => setRefreshKey(refreshKey+1)} />
         </section>
     )
 }
