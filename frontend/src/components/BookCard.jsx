@@ -1,18 +1,24 @@
 export default function BookCard({book}){
-    
     return (
-        <>
-            <h5>{book.title}</h5>
-            <label htmlFor="isbn">Isbn: </label>
-            <span id="isbn">{book.isbn}</span>
-            <br/>
-            
-            <label htmlFor="author">Author: </label>
-            <span id="author">{book.author}</span>
-            <br/>
-            
-            <label htmlFor="publish_year">Publish year: </label>
-            <span id="publish_year">{book.publish_year}</span>
-        </>
+        <article className="book-card">
+            <header className="book-card__header">
+                <span className="book-card__eyebrow">Library book</span>
+                <h3 className="book-card__title">{book.title}</h3>
+            </header>
+            <dl className="book-card__details">
+                <div className="book-card__detail">
+                    <dt>Author</dt>
+                    <dd>{book.author}</dd>
+                </div>
+                <div className="book-card__detail">
+                    <dt>Published</dt>
+                    <dd>{book.publish_year}</dd>
+                </div>
+                <div className="book-card__detail book-card__detail--isbn">
+                    <dt>ISBN</dt>
+                    <dd>{book.isbn}</dd>
+                </div>
+            </dl>
+        </article>
     );
 }
