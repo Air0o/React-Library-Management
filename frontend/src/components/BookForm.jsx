@@ -1,11 +1,10 @@
-export default function BookForm({book, updateBook}) {
+export default function BookForm({updateBook}) {
     return (
         <div>
             <label htmlFor="book-isbn">ID</label>
             <input
                 id="book-isbn"
                 name="isbn"
-                value={book.isbn}
                 onChange={updateBook}
                 required
             />
@@ -14,7 +13,6 @@ export default function BookForm({book, updateBook}) {
             <input
                 id="book-title"
                 name="title"
-                value={book.title}
                 onChange={updateBook}
                 required
             />
@@ -23,7 +21,6 @@ export default function BookForm({book, updateBook}) {
             <input
                 id="book-author"
                 name="author"
-                value={book.author}
                 onChange={updateBook}
                 required
             />
@@ -34,7 +31,6 @@ export default function BookForm({book, updateBook}) {
                 name="publish_year"
                 type="number"
                 step="1"
-                value={book.publish_year}
                 onChange={updateBook}
                 required
             />
